@@ -1,0 +1,1299 @@
+{
+  "NGOs": {
+    "pk": "ngo_id",
+    "fields": [
+      {
+        "name": "name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "registration_no",
+        "type": "NVARCHAR(60)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "ngo_type",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "contact_person",
+        "type": "NVARCHAR(120)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "phone",
+        "type": "NVARCHAR(24)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "email",
+        "type": "NVARCHAR(160)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "address",
+        "type": "NVARCHAR(250)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "city",
+        "type": "NVARCHAR(80)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "is_verified",
+        "type": "BIT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Users": {
+    "pk": "user_id",
+    "fields": [
+      {
+        "name": "ngo_id",
+        "type": "INT",
+        "required": false,
+        "ref": "NGOs",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "full_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "username",
+        "type": "NVARCHAR(60)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "email",
+        "type": "NVARCHAR(160)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "password_hash",
+        "type": "NVARCHAR(255)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "cnic",
+        "type": "CHAR(13)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "phone",
+        "type": "NVARCHAR(24)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Admin",
+          "NGOStaff",
+          "Volunteer",
+          "Donor",
+          "Family"
+        ]
+      },
+      {
+        "name": "is_active",
+        "type": "BIT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "last_login",
+        "type": "DATETIME2",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Affected_Areas": {
+    "pk": "area_id",
+    "fields": [
+      {
+        "name": "area_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "tehsil",
+        "type": "NVARCHAR(80)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "district",
+        "type": "NVARCHAR(80)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "province",
+        "type": "NVARCHAR(80)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "flood_severity",
+        "type": "NVARCHAR(20)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Low",
+          "Medium",
+          "High",
+          "Critical"
+        ]
+      },
+      {
+        "name": "flood_start_date",
+        "type": "DATE",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "accessibility_status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Relief_Camps": {
+    "pk": "camp_id",
+    "fields": [
+      {
+        "name": "camp_code",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "area_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Affected_Areas",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "ngo_id",
+        "type": "INT",
+        "required": true,
+        "ref": "NGOs",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": false,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "camp_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "camp_type",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "address",
+        "type": "NVARCHAR(250)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "capacity",
+        "type": "INT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "contact_phone",
+        "type": "NVARCHAR(24)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "opened_on",
+        "type": "DATE",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Families": {
+    "pk": "family_id",
+    "fields": [
+      {
+        "name": "area_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Affected_Areas",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "camp_id",
+        "type": "INT",
+        "required": false,
+        "ref": "Relief_Camps",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "cnic",
+        "type": "CHAR(13)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "head_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "head_gender",
+        "type": "NVARCHAR(20)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "phone",
+        "type": "NVARCHAR(24)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "family_size",
+        "type": "INT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "children_count",
+        "type": "INT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "elderly_count",
+        "type": "INT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "address",
+        "type": "NVARCHAR(250)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "housing_status",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "verification_status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Pending",
+          "Verified",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "registered_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "verification_notes",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Items": {
+    "pk": "item_id",
+    "fields": [
+      {
+        "name": "item_code",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "item_name",
+        "type": "NVARCHAR(100)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "category",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "unit",
+        "type": "NVARCHAR(20)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "is_perishable",
+        "type": "BIT",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "reorder_level",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "max_per_family",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "description",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Donations": {
+    "pk": "donation_id",
+    "fields": [
+      {
+        "name": "receipt_no",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "ngo_id",
+        "type": "INT",
+        "required": true,
+        "ref": "NGOs",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "donor_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "donor_type",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "donor_phone",
+        "type": "NVARCHAR(24)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "donor_email",
+        "type": "NVARCHAR(160)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "donation_date",
+        "type": "DATE",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "received_at",
+        "type": "DATETIME2",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "verified_at",
+        "type": "DATETIME2",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Offered",
+          "Received",
+          "Verified",
+          "Rejected"
+        ]
+      },
+      {
+        "name": "rejection_reason",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Donation_Items": {
+    "pk": "donation_item_id",
+    "fields": [
+      {
+        "name": "donation_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Donations",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "item_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Items",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_offered",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_accepted",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "item_condition",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "expiry_date",
+        "type": "DATE",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "inspection_notes",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Aid_Requests": {
+    "pk": "request_id",
+    "fields": [
+      {
+        "name": "request_no",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "family_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Families",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "camp_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Relief_Camps",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "duplicate_of",
+        "type": "INT",
+        "required": false,
+        "ref": "Aid_Requests",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "request_date",
+        "type": "DATE",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "priority",
+        "type": "NVARCHAR(20)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Low",
+          "Normal",
+          "High",
+          "Urgent"
+        ]
+      },
+      {
+        "name": "required_by",
+        "type": "DATE",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Pending",
+          "Approved",
+          "Rejected",
+          "Fulfilled",
+          "Withdrawn"
+        ]
+      },
+      {
+        "name": "review_date",
+        "type": "DATETIME2",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "rejection_reason",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "remarks",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Request_Items": {
+    "pk": "request_item_id",
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Aid_Requests",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "item_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Items",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_requested",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_approved",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "justification",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Pending",
+          "Approved",
+          "Rejected"
+        ]
+      }
+    ]
+  },
+  "Inventory": {
+    "pk": "inventory_id",
+    "fields": [
+      {
+        "name": "donation_item_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Donation_Items",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "camp_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Relief_Camps",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_stocked",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_available",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_damaged",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "stock_status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Available",
+          "Depleted",
+          "Quarantined"
+        ]
+      },
+      {
+        "name": "stocked_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "last_updated",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Allocations": {
+    "pk": "allocation_id",
+    "fields": [
+      {
+        "name": "allocation_no",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "request_item_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Request_Items",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "inventory_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Inventory",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_allocated",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "allocated_at",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "approved_at",
+        "type": "DATETIME2",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Approved",
+          "Completed",
+          "Cancelled"
+        ]
+      },
+      {
+        "name": "cancellation_reason",
+        "type": "NVARCHAR(500)",
+        "required": false,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      }
+    ]
+  },
+  "Distributions": {
+    "pk": "distribution_id",
+    "fields": [
+      {
+        "name": "tracking_no",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": true,
+        "choices": []
+      },
+      {
+        "name": "allocation_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Allocations",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "delivery_no",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "quantity_delivered",
+        "type": "DECIMAL(12,2)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "delivered_on",
+        "type": "DATETIME2",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "receiver_name",
+        "type": "NVARCHAR(120)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "receiver_cnic",
+        "type": "CHAR(13)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "receiver_relation",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "proof_type",
+        "type": "NVARCHAR(40)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "delivery_status",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Delivered"
+        ]
+      }
+    ]
+  },
+  "Donation_Users": {
+    "pk": "donation_user_id",
+    "fields": [
+      {
+        "name": "donation_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Donations",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Donor",
+          "Receiver",
+          "Verifier"
+        ]
+      }
+    ]
+  },
+  "Family_Users": {
+    "pk": "family_user_id",
+    "fields": [
+      {
+        "name": "family_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Families",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Registrar",
+          "Verifier",
+          "Household"
+        ]
+      }
+    ]
+  },
+  "Request_Users": {
+    "pk": "request_user_id",
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Aid_Requests",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Submitter",
+          "Reviewer"
+        ]
+      }
+    ]
+  },
+  "Allocation_Users": {
+    "pk": "allocation_user_id",
+    "fields": [
+      {
+        "name": "allocation_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Allocations",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Allocator",
+          "Approver",
+          "FieldVolunteer"
+        ]
+      }
+    ]
+  },
+  "Distribution_Users": {
+    "pk": "distribution_user_id",
+    "fields": [
+      {
+        "name": "distribution_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Distributions",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "user_id",
+        "type": "INT",
+        "required": true,
+        "ref": "Users",
+        "unique": false,
+        "choices": []
+      },
+      {
+        "name": "role",
+        "type": "NVARCHAR(30)",
+        "required": true,
+        "ref": null,
+        "unique": false,
+        "choices": [
+          "Deliverer",
+          "Verifier"
+        ]
+      }
+    ]
+  }
+}

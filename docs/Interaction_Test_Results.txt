@@ -1,0 +1,3 @@
+PASS compact terrain, process tabs, keyboard navigation, drag/rotate/reset, accordions and hover.
+PASS public widths 320–1920px and family request forms 320–1440px.
+PASS reduced motion; no JavaScript errors.

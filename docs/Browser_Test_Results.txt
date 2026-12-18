@@ -1,0 +1,3 @@
+PASS public landing, animated terrain, motion pause and mobile landing.
+PASS admin, staff, family, donor and volunteer workflows and mobile layouts.
+PASS public signup, reduced motion; no JavaScript errors across all roles.

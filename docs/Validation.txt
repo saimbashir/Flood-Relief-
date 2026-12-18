@@ -1,0 +1,62 @@
+FloodRelief360 — role portal edition
+Validated on 5 December 2026 against local Microsoft SQL Server Express.
+
+PASS — 41 database and API tests. Full captured output: Test_Results.txt.
+PASS — public landing, registration, role sign-in and all five portal overviews.
+PASS — admin directories/search/add forms, staff review center and operations.
+PASS — real family aid submission, tracking and withdrawal through the browser.
+PASS — donor registration, offers/impact views and volunteer assignment views.
+PASS — reports and actual CSV download.
+PASS — 390px mobile layouts and working navigation drawer for every role.
+PASS — animated canvas changes over time; Motion off pauses animation.
+PASS — reduced-motion preference honored; no browser JavaScript errors.
+PASS — database migration preserves records; original 18 entities remain.
+PASS — separate household accounts cannot read or withdraw each other's requests.
+PASS — public registration cannot create staff/admin/volunteer privileges.
+PASS — unverified households cannot receive approved requests.
+PASS — assigned volunteer delivery probe succeeded and rolled back.
+PASS — all original stock reservation, cancellation and over-delivery checks.
+PASS — Python compilation and both JavaScript files pass syntax checks.
+
+Screenshots were rendered and inspected at desktop and mobile sizes.
+Browser_Test_Results.txt contains the browser test output.
+Test fixtures remove created users/requests/offers; stock-delivery probes roll back.
+SQL identity gaps after rollback/deletion are expected.
+
+Schema additions beyond the supplied reference image:
+Users: Family role.
+Family_Users: Household role, one owner account link per user.
+Allocation_Users: FieldVolunteer role for assigned deliveries.
+Aid_Requests: Withdrawn status.
+Families: optional verification_notes for review feedback.
+All 18 original entities and relationships are retained.
+
+Current fictional data counts:
+NGOs: 2
+Users: 6
+Affected_Areas: 2
+Relief_Camps: 2
+Families: 12
+Items: 4
+Donations: 9
+Donation_Items: 9
+Aid_Requests: 12
+Request_Items: 12
+Inventory: 8
+Allocations: 7
+Distributions: 6
+Donation_Users: 25
+Family_Users: 26
+Request_Users: 21
+Allocation_Users: 15
+Distribution_Users: 12
+
+Project boundaries: local academic demo, network-wide NGO staff, no payments,
+SMS/email, GPS routing or uploaded proof files. No production certification.
+
+
+Studio redesign validation:
+PASS all five portal browser workflows, public signup and mobile navigation.
+PASS responsive public layout at 320–1920px; family form layouts at 320–1440px.
+PASS process tabs, keyboard navigation, drag/rotate/reset, accordions, hover and reduced motion.
+No browser JavaScript errors. Database/backend unchanged by this visual redesign.

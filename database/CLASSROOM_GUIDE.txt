@@ -1,0 +1,16 @@
+FloodRelief360 classroom SQL files
+
+Run these once, in order, in SQL Server Management Studio:
+1. 01_schema_classroom.sql       Creates FloodRelief360_Classroom and its 18 tables.
+2. 02_demo_data_classroom.sql    Inserts the existing fictional demonstration data.
+3. 03_views_indexes_classroom.sql Creates the 3 views and 5 indexes.
+4. 04_triggers_classroom.sql     Adds the validation and stock-flow rules.
+5. 05_stored_procedures_classroom.sql Adds the 5 parameterized procedures.
+6. 08_portal_demo_classroom.sql  Adds the optional family-account examples.
+7. 07_role_portals_classroom.sql Displays the portal roles already included in the schema.
+8. 06_queries_and_reports_classroom.sql Runs the example queries and report procedures.
+
+These scripts create FloodRelief360_Classroom, the same database used by the app
+and frontend. They do not alter the older FloodRelief360 database. Do not run the CREATE scripts twice;
+CREATE VIEW, CREATE TRIGGER, CREATE PROCEDURE, and CREATE DATABASE require a fresh
+classroom database. The demo data is fictional.
