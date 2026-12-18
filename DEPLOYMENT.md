@@ -2,9 +2,9 @@
 
 ## Vercel: public visual preview
 
-`vercel.json` serves the checked-in `preview/` folder. In Vercel, import the GitHub repository, choose **Other** as the framework, and set the Root Directory to the repository root (the folder containing `vercel.json`). No build command or environment variables are needed for this preview. Deploy, then share its `*.vercel.app` URL with your reviewer in Germany. Future pushes to the production branch trigger new deployments.
+`vercel.json` serves the checked-in `preview/` folder. In Vercel, import the GitHub repository, choose **Other** as the framework, and set the Root Directory to the repository root (the folder containing `vercel.json`). No build command or environment variables are needed for this preview. Deploy, then share its `*.vercel.app` URL with your reviewer in Germany. Future pushes to the production branch trigger new deployments once the Vercel GitHub app has access to the repository.
 
-The preview intentionally has no working sign-in or database. Its buttons display a preview message. Do not use this URL to demonstrate account creation or saved records.
+The preview is an interactive, read-only walkthrough. The header menu opens five fictional role dashboards. Volunteer assignments, NGO reviews and operations, family registration and request screens, donor impact, reports, camps, and sample records can be explored. Forms explain that they do not save changes. Do not use this URL to demonstrate real account creation or saved records.
 
 ## Live sign-in and records
 
